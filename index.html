@@ -2158,7 +2158,50 @@
     const backgroundMusic = document.getElementById("background-music");
     const musicToggle = document.getElementById("music-toggle");
     const musicToggleLabel = document.getElementById("music-toggle-label");
-    let musicStartupAttempted = false;
+        let musicStartupAttempted = false;
+    let welcomeVoiceStarted = false;
+    let welcomeVoicePending = false;
+    let activeGreetingUtterance = null;
+    function speakJarvisGreeting() {
+      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window) || welcomeVoiceStarted) return;
+      const speech = window.speechSynthesis;
+      activeGreetingUtterance = null;
+      speech.cancel();
+      const greeting = new SpeechSynthesisUtterance("Hi, I'm JARVIS. Welcome to Mayush Tripathi's portfolio. I'm his personal AI assistant. Choose a profile, and I'll guide you through his work.");
+      activeGreetingUtterance = greeting;
+      const voices = speech.getVoices();
+      const preferredVoice = voices.find(function (voice) { return /^en-IN$/i.test(voice.lang); })
+        || voices.find(function (voice) { return /^en-GB$/i.test(voice.lang); })
+        || voices.find(function (voice) { return /^en-US$/i.test(voice.lang); });
+      if (preferredVoice) greeting.voice = preferredVoice;
+      greeting.lang = preferredVoice ? preferredVoice.lang : "en-IN";
+      greeting.rate = 0.94;
+      greeting.pitch = 0.88;
+      greeting.volume = 0.95;
+      welcomeVoicePending = true;
+      function finishGreeting() {
+        if (activeGreetingUtterance !== greeting) return;
+        activeGreetingUtterance = null;
+        welcomeVoicePending = false;
+        backgroundMusic.volume = 0.2;
+      }
+      greeting.onstart = function () {
+        if (activeGreetingUtterance !== greeting) return;
+        welcomeVoiceStarted = true;
+        if (!backgroundMusic.paused) backgroundMusic.volume = 0.06;
+      };
+      greeting.onend = finishGreeting;
+      greeting.onerror = finishGreeting;
+      try {
+        speech.speak(greeting);
+      } catch (error) {
+        finishGreeting();
+      }
+    }
+    opening.querySelectorAll("[data-audience]").forEach(function (button) {
+      button.addEventListener("click", speakJarvisGreeting);
+    });
+    window.setTimeout(speakJarvisGreeting, 450);
     backgroundMusic.volume = 0.2;
     function setMusicToggleState(isPlaying, needsPrompt) {
       musicToggle.hidden = false;

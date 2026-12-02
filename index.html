@@ -1231,7 +1231,7 @@
       }
     };
     let activeAudience = audiences.personal;
-    let activeAudienceId = "";
+    let activeAudienceId = "personal";
 
     const rail = document.getElementById("project-rail");
     const projectDialog = document.getElementById("project-dialog");
@@ -1959,7 +1959,7 @@
     opening.hidden = true;
     opening.setAttribute("aria-hidden", "true");
     document.body.classList.add("intro-reveal");
-    applyAudience("personal");
+    document.body.dataset.audience = activeAudienceId;
     musicToggle.hidden = false;
     setMusicToggleState(false, true);
     musicStartupAttempted = true;

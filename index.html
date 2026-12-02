@@ -61,11 +61,6 @@
     }
     .opening.is-closing { opacity: 0; transform: scale(1.025); filter: blur(5px); pointer-events: none; }
     .opening[hidden] { display: none; }
-    .opening::before, .opening::after {
-      content: ""; position: absolute; z-index: -1; width: min(62vw, 700px); aspect-ratio: 1;
-      border: 1px solid rgba(57,100,237,.28); border-radius: 50%; animation: orbit 17s linear infinite;
-    }
-    .opening::after { width: min(44vw, 490px); animation-direction: reverse; border-color: rgba(238,104,71,.26); }
     .opening-scene { position: absolute; inset: 0; display: grid; place-items: center; }
     .opening-portrait {
       position: absolute; z-index: 1; bottom: 0; left: 50%; width: auto; height: min(88vh, 850px); max-width: none;
@@ -145,18 +140,7 @@
       padding: 112px 0 62px; overflow: hidden;
       background: radial-gradient(ellipse at 50% 53%, rgba(239,187,112,.17), transparent 43%), radial-gradient(ellipse at 16% 42%, rgba(57,100,237,.1), transparent 34%), var(--bg);
     }
-    .hero::before { content: ""; position: absolute; z-index: -1; width: min(65vw,760px); aspect-ratio: 1; left: 50%; top: 44%; border: 1px solid rgba(57,100,237,.18); border-radius: 50%; transform: translate(-50%,-50%); box-shadow: 0 0 0 36px rgba(57,100,237,.03), 0 0 0 72px rgba(238,104,71,.03); }
-    .hero::after { content: ""; position: absolute; z-index: -1; width: min(78vw,950px); height: min(31vw,350px); top: 44%; left: 50%; border: 1px solid rgba(238,104,71,.2); border-radius: 50%; transform: translate(-50%,-50%) rotateX(67deg); transform-style: preserve-3d; box-shadow: 0 0 0 18px rgba(238,104,71,.03); animation: hero-orbit 24s linear infinite; }
     .hero-showcase { position: relative; z-index: 1; width: var(--page); min-height: min(560px, 57vh); margin: 0 auto; display: grid; grid-template-columns: minmax(0,1fr) minmax(250px,32%) minmax(0,1fr); align-items: center; }
-    .hero-cube { position: absolute; z-index: 1; top: 21%; right: max(9vw,calc((100vw - 1330px)/2)); width: 68px; aspect-ratio: 1; perspective: 500px; pointer-events: none; opacity: .78; }
-    .cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: cube-spin 21s linear infinite; }
-    .cube-face { position: absolute; inset: 0; border: 1px solid rgba(57,100,237,.58); background: linear-gradient(135deg,rgba(57,100,237,.09),rgba(238,104,71,.045)); box-shadow: inset 0 0 18px rgba(57,100,237,.08); }
-    .cube-front { transform: translateZ(34px); }
-    .cube-back { transform: rotateY(180deg) translateZ(34px); }
-    .cube-right { transform: rotateY(90deg) translateZ(34px); }
-    .cube-left { transform: rotateY(-90deg) translateZ(34px); }
-    .cube-top { transform: rotateX(90deg) translateZ(34px); }
-    .cube-bottom { transform: rotateX(-90deg) translateZ(34px); }
     .hero-name { position: relative; z-index: 2; margin: 0; color: var(--paper); font-size: clamp(44px,7vw,118px); line-height: .88; font-weight: 780; letter-spacing: -.085em; text-transform: uppercase; white-space: nowrap; }
     .hero-name-first { justify-self: end; color: var(--paper); animation: name-from-left .95s var(--ease) both; }
     .hero-name-last { justify-self: start; color: var(--gold); animation: name-from-right .95s var(--ease) .16s both; }
@@ -266,9 +250,6 @@
     .profile-portrait { position: absolute; inset: 30px 20px 42px; display: grid; place-items: center; background: transparent; }
     .profile-portrait img { position: absolute; bottom: 0; left: 50%; width: auto; height: 112%; max-width: none; transform: translateX(-50%); object-fit: contain; object-position: center bottom; filter: saturate(.96) contrast(1.03); transition: transform .55s var(--ease), filter .55s ease; }
     .profile-card:hover .profile-portrait img { transform: translateX(-50%) translateZ(18px) scale(1.025); filter: saturate(1.04) contrast(1.04); }
-    .profile-portrait::before, .profile-portrait::after { content: ""; position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; }
-    .profile-portrait::before { width: min(68%,220px); aspect-ratio: 1; border: 1px solid rgba(57,100,237,.48); box-shadow: 0 0 70px rgba(238,104,71,.15); }
-    .profile-portrait::after { width: min(54%,170px); aspect-ratio: 1; border: 1px solid rgba(37,39,34,.12); }
     .profile-initials { position: relative; z-index: 1; color: #3e4039; font-size: clamp(70px, 12vw, 118px); line-height: 1; font-weight: 680; letter-spacing: -.12em; }
     .profile-label { position: absolute; left: 34px; bottom: 29px; color: var(--gold); font-size: 9px; letter-spacing: .19em; text-transform: uppercase; }
     .profile-index { position: absolute; right: 31px; bottom: 29px; color: #6d6d65; font-size: 9px; letter-spacing: .15em; }
@@ -386,9 +367,6 @@
     .dialog-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
     .dialog-meta span { padding: 7px 9px; border: 1px solid var(--line); color: #55574f; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 
-    @keyframes orbit { to { transform: rotate(360deg); } }
-    @keyframes hero-orbit { to { transform: translate(-50%,-50%) rotateX(67deg) rotateZ(360deg); } }
-    @keyframes cube-spin { to { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); } }
     @keyframes title-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
     @keyframes portrait-rise { from { opacity: 0; transform: translate(-50%, 9%) scale(.98); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
     @keyframes hero-portrait-rise { from { opacity: 0; transform: translateY(9%) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -421,7 +399,6 @@
       .hero-name { font-size: clamp(34px,5.8vw,70px); }
       .hero-portrait-frame { height: min(52vh,500px); }
       .hero-index { display: none; }
-      .hero-cube { top: 17%; right: 8vw; width: 54px; }
       .about-wrap { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: 35px; }
       .profile-card { min-height: 320px; }
       .experience-grid { grid-template-columns: 1fr; }
@@ -463,8 +440,6 @@
       .profile-option small { font-size: 8px; }
       .profile-picker-note { margin-top: 14px; font-size: 8px; }
       .opening:has(.profile-selection) { padding: 20px 18px 62px; }
-      .hero-cube { display: none; }
-      .hero::after { width: 110vw; height: 48vw; }
       .section-heading, .collection-head { align-items: start; flex-direction: column; gap: 10px; }
       .collection { padding-top: 66px; }
       .project-rail { grid-auto-columns: minmax(250px, 82%); gap: 11px; }
@@ -540,10 +515,7 @@
       background: radial-gradient(ellipse at 50% 52%, rgba(92,226,197,.1), transparent 34%),
         radial-gradient(ellipse at 82% 24%, rgba(245,187,116,.08), transparent 26%), #070a0b;
     }
-    .hero::before { border-color: rgba(92,226,197,.24); box-shadow: 0 0 0 36px rgba(92,226,197,.025), 0 0 0 72px rgba(245,187,116,.025), 0 0 100px rgba(92,226,197,.09); }
-    .hero::after { border-color: rgba(245,187,116,.28); box-shadow: 0 0 0 18px rgba(92,226,197,.025); }
     .hero-portrait { filter: drop-shadow(0 18px 35px rgba(0,0,0,.38)); }
-    .hero-cube .cube-face { border-color: rgba(92,226,197,.58); background: linear-gradient(135deg,rgba(92,226,197,.12),rgba(245,187,116,.04)); box-shadow: inset 0 0 18px rgba(92,226,197,.08); }
     .hero .eyebrow { color: var(--accent); }
     .hero-copy { color: #bac6c3; transition: opacity .28s ease, transform .28s var(--ease); }
     .hero-copy.mode-changing { opacity: 0; transform: translateY(8px); }
@@ -587,8 +559,6 @@
     .profile-card::before { border-color: rgba(198,235,224,.17); }
     .profile-portrait { background: transparent !important; }
     .profile-portrait img { background: transparent !important; }
-    .profile-portrait::before { border-color: rgba(92,226,197,.52); box-shadow: 0 0 75px rgba(92,226,197,.18); }
-    .profile-portrait::after { border-color: rgba(245,187,116,.22); }
     .profile-label { color: var(--accent); }
     .profile-index { color: var(--gold); }
     .focus-item { background: rgba(15,22,23,.88); }
@@ -672,8 +642,6 @@
     }
     @media (max-width: 480px) { .certificate-grid { grid-template-columns: 1fr; } .hover-gallery { display: none; } }
     body[data-audience] .hero { background-image: radial-gradient(ellipse at 50% 52%,rgba(var(--accent-rgb),.1),transparent 34%),radial-gradient(ellipse at 82% 24%,rgba(var(--gold-rgb),.08),transparent 26%),#070a0b; }
-    body[data-audience] .hero::before { border-color: rgba(var(--accent-rgb),.24); box-shadow: 0 0 0 36px rgba(var(--accent-rgb),.025),0 0 0 72px rgba(var(--gold-rgb),.025),0 0 100px rgba(var(--accent-rgb),.09); }
-    body[data-audience] .hero::after { border-color: rgba(var(--gold-rgb),.28); box-shadow: 0 0 0 18px rgba(var(--accent-rgb),.025); }
     body[data-audience] .collection { border-color: rgba(var(--accent-rgb),.14); }
     body[data-audience] .collection-stamp, body[data-audience] .heading-side { color: var(--accent); }
     body[data-audience] .project-card:hover, body[data-audience] .project-card.is-tilting { border-color: rgba(var(--accent-rgb),.72); box-shadow: 0 26px 52px rgba(0,0,0,.46),0 0 28px rgba(var(--accent-rgb),.11); }
@@ -756,13 +724,6 @@
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-cube" aria-hidden="true">
-        <div class="cube">
-          <span class="cube-face cube-front"></span><span class="cube-face cube-back"></span>
-          <span class="cube-face cube-right"></span><span class="cube-face cube-left"></span>
-          <span class="cube-face cube-top"></span><span class="cube-face cube-bottom"></span>
-        </div>
-      </div>
       <div class="hero-showcase" aria-label="Mayush Tripathi">
         <h1 class="hero-name hero-name-first" id="hero-title" tabindex="-1"><span>Mayush</span></h1>
         <div class="hero-portrait-frame">

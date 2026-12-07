@@ -652,13 +652,13 @@
       .dialog-slide-stage img.slide-next, .dialog-slide-stage img.slide-prev { animation: none; }
       .project-card, .experience-card, .credential-card, .focus-item, .tool-chip, .button, .filter, .viewer-tabs button { transition-duration: .01ms !important; }
     }
-  </style>
+      /* Animated hologram restored on the portrait only. */ .hero-hologram { isolation:isolate; perspective:1050px; transform-style:preserve-3d; animation:hero-portrait-rise 1.15s var(--ease) .12s both,portrait-float 4.4s ease-in-out 1.3s infinite; } .hero-hologram::before { content:""; position:absolute; z-index:0; inset:16% -18% 10%; border:1px solid rgba(92,226,197,.42); border-radius:50%; transform:translateZ(-35px) rotateX(68deg) rotateZ(-18deg); box-shadow:0 0 30px rgba(92,226,197,.2),inset 0 0 24px rgba(92,226,197,.11); animation:hologram-orbit 18s linear infinite; pointer-events:none; } .hero-hologram::after { content:""; position:absolute; z-index:0; left:18%; right:18%; bottom:5%; height:9%; border-radius:50%; background:rgba(92,226,197,.2); filter:blur(24px); transform:translateZ(-40px); pointer-events:none; } .hero-hologram .hero-portrait { position:relative; z-index:1; filter:saturate(.82) drop-shadow(0 0 6px rgba(92,226,197,.62)) drop-shadow(0 0 20px rgba(92,226,197,.35)) drop-shadow(0 18px 35px rgba(0,0,0,.38)); animation:hologram-flicker 5s ease-in-out infinite; } .hero-hologram-layer { position:absolute; z-index:2; inset:0; pointer-events:none; transform:translateZ(30px); mask-image:url("assets/profile/mayush-portrait.png"); mask-mode:alpha; mask-size:100% 100%; mask-position:center bottom; mask-repeat:no-repeat; -webkit-mask-image:url("assets/profile/mayush-portrait.png"); -webkit-mask-size:100% 100%; -webkit-mask-position:center bottom; -webkit-mask-repeat:no-repeat; } .hero-hologram-scan { opacity:.12; background:repeating-linear-gradient(0deg,rgba(92,226,197,.58) 0 1px,transparent 1px 6px); mix-blend-mode:screen; animation:hologram-scan 4s ease-in-out infinite alternate; } .hero-hologram-shimmer { opacity:.18; background:linear-gradient(115deg,transparent 30%,rgba(92,226,197,.82) 46%,rgba(255,255,255,.48) 50%,rgba(245,187,116,.65) 54%,transparent 70%); background-size:240% 180%; mix-blend-mode:screen; animation:hologram-flare 4.8s ease-in-out infinite; } @keyframes hologram-orbit { to { rotate:0 0 1 360deg; } } @keyframes hologram-flare { 0%,100% { background-position:0% 50%; opacity:.12; } 50% { background-position:100% 50%; opacity:.42; } } @keyframes hologram-flicker { 0%,94%,100% { opacity:1; } 95% { opacity:.82; } 97% { opacity:.96; } } @keyframes hologram-scan { from { transform:translateY(-2%) translateZ(30px); } to { transform:translateY(2%) translateZ(30px); } } @media(max-width:620px) { .hero-hologram::before { inset:16% -9% 10%; } } @media(prefers-reduced-motion:reduce) { .hero-hologram,.hero-hologram::before,.hero-hologram-layer,.hero-hologram .hero-portrait { animation:none !important; } }</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-  <audio id="background-music" src="assets/audio/avengers-theme.mp3" loop preload="none"></audio>
+  <audio id="background-music" src="assets/audio/avengers-theme.mp3" loop autoplay preload="auto"></audio>
   <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play background music" hidden>
     <span class="music-toggle-icon" aria-hidden="true">♫</span><span id="music-toggle-label">Music off</span>
   </button>
@@ -726,8 +726,8 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-showcase" aria-label="Mayush Tripathi">
         <h1 class="hero-name hero-name-first" id="hero-title" tabindex="-1"><span>Mayush</span></h1>
-        <div class="hero-portrait-frame">
-          <img class="hero-portrait" src="assets/profile/mayush-portrait.png" alt="Illustrated portrait of Mayush Tripathi" fetchpriority="high" decoding="async">
+        <div class="hero-portrait-frame hero-hologram">
+          <img class="hero-portrait" src="assets/profile/mayush-portrait.png" alt="Illustrated portrait of Mayush Tripathi" fetchpriority="high" decoding="async"><span class="hero-hologram-layer hero-hologram-scan" aria-hidden="true"></span><span class="hero-hologram-layer hero-hologram-shimmer" aria-hidden="true"></span>
         </div>
         <p class="hero-name hero-name-last"><span>Tripathi</span></p>
       </div>
